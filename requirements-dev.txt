@@ -1,0 +1,15 @@
+#conda create -n env_memeswap python=3.12
+#conda activate env_memeswap
+
+-r requirements.txt
+
+pytest
+irelease
+
+tabulate
+sphinx
+sphinx_rtd_theme
+sphinxcontrib-fulltoc
+rst2pdf
+#git+https://github.com/SuperKogito/sphinxcontrib-pdfembed.git
+#nbconvert # jupyter nbconvert --to html notebook.ipynb
