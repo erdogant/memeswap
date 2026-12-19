@@ -13,12 +13,6 @@
 [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://erdogant.github.io/memeswap/pages/html/Documentation.html#colab-notebook)
 [![Donate](https://img.shields.io/badge/Support%20this%20project-grey.svg?logo=github%20sponsors)](https://erdogant.github.io/memeswap/pages/html/Documentation.html#)
 
-<div>
-<a href="https://erdogant.github.io/memeswap/">
-  <img src="https://raw.githubusercontent.com/erdogant/memeswap/master/docs/figs/logo.png"
-       width="250"
-       align="left" />
-</a>
 memeswap is a Python package for probability density fitting of univariate distributions for random variables.
 The memeswap library can determine the best fit for over 90 theoretical distributions. The goodness-of-fit test is used to score for the best fit and after finding the best-fitted theoretical distribution, the loc, scale, and arg parameters are returned.
 It can be used for parametric, non-parametric, and discrete distributions. ⭐️Star it if you like it⭐️
