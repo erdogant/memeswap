@@ -13,15 +13,8 @@
 [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://erdogant.github.io/memeswap/pages/html/Documentation.html#colab-notebook)
 [![Donate](https://img.shields.io/badge/Support%20this%20project-grey.svg?logo=github%20sponsors)](https://erdogant.github.io/memeswap/pages/html/Documentation.html#)
 
-<div>
-<a href="https://erdogant.github.io/memeswap/">
-  <img src="https://raw.githubusercontent.com/erdogant/memeswap/master/docs/figs/logo.png"
-       width="250"
-       align="left" />
-</a>
 `memeswap` is a Python package for replacing greenscreen backgrounds in meme-style videos using a still image and FFmpeg.
 It preserves the original audio track, composites a full-frame blurred fill layer from the image, then overlays the original image centered on top for a clean final render.
-</div>
 
 ---
 
