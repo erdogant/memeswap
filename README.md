@@ -19,137 +19,129 @@
        width="250"
        align="left" />
 </a>
-memeswap is a Python package for probability density fitting of univariate distributions for random variables.
-The memeswap library can determine the best fit for over 90 theoretical distributions. The goodness-of-fit test is used to score for the best fit and after finding the best-fitted theoretical distribution, the loc, scale, and arg parameters are returned.
-It can be used for parametric, non-parametric, and discrete distributions. ⭐️Star it if you like it⭐️
+`memeswap` is a Python package for replacing greenscreen backgrounds in meme-style videos using a still image and FFmpeg.
+It preserves the original audio track, composites a full-frame blurred fill layer from the image, then overlays the original image centered on top for a clean final render.
 </div>
 
 ---
 
-### Key Features
+## What memeswap does
 
-| Feature | Description |
-|--------|-------------|
-| [**Parametric Fitting**](https://erdogant.github.io/memeswap/pages/html/Parametric.html) | Fit distributions on empirical data X. |
-| [**Non-Parametric Fitting**](https://erdogant.github.io/memeswap/pages/html/Quantile.html) | Fit distributions on empirical data X using non-parametric approaches (quantile, percentiles). |
-| [**Discrete Fitting**](https://erdogant.github.io/memeswap/pages/html/Discrete.html) | Fit distributions on empirical data X using binomial distribution. |
-| [**Predict**](https://erdogant.github.io/memeswap/pages/html/Functions.html#module-memeswap.memeswap.memeswap.predict) | Compute probabilities for response variables y. |
-| [**Synthetic Data**](https://erdogant.github.io/memeswap/pages/html/Generate.html) |  Generate synthetic data. |
-| [**Plots**](https://erdogant.github.io/memeswap/pages/html/Plots.html) | Varoius plotting functionalities. |
+- Swaps green background areas in a video (`chromakey`) with a supplied image.
+- Preserves source audio when present.
+- Produces H.264/AAC MP4 output with `+faststart`.
+- Includes packaged demo assets for a quick test run.
+- Exposes both a Python API and a CLI.
 
 ---
 
-### Resources and Links
-- **Example Notebooks:** [Examples](https://erdogant.github.io/memeswap/pages/html/Documentation.html)
-- **Blog Posts:** [Medium](https://erdogant.github.io/memeswap/pages/html/Documentation.html#medium-blog)
-- **Documentation:** [Website](https://erdogant.github.io/memeswap)
-- **Bug Reports and Feature Requests:** [GitHub Issues](https://github.com/erdogant/memeswap/issues)
+## Installation
 
----
+### Install from PyPI
 
-### Background
-
-* For the parametric approach, The memeswap library can determine the best fit across 89 theoretical distributions.
-  To score the fit, one of the scoring statistics for the good-of-fitness test can be used used, such as RSS/SSE, Wasserstein,
-  Kolmogorov-Smirnov (KS), or Energy. After finding the best-fitted theoretical distribution, the loc, scale,
-  and arg parameters are returned, such as mean and standard deviation for normal distribution.
-
-* For the non-parametric approach, the memeswap library contains two methods, the quantile and percentile method.
-  Both methods assume that the data does not follow a specific probability distribution. In the case of the quantile method,
-  the quantiles of the data are modeled whereas for the percentile method, the percentiles are modeled.
-
----
-
-### Installation
-
-##### Install memeswap from PyPI
 ```bash
 pip install memeswap
 ```
 
-##### Install from Github source
+### Install from GitHub source
+
 ```bash
 pip install git+https://github.com/erdogant/memeswap
 ```
 
-##### Imort Library
-```python
-import memeswap
-print(memeswap.__version__)
+### System requirement
 
-# Import library
-from memeswap import memeswap
-```
+`memeswap` calls `ffmpeg` via subprocess, so FFmpeg must be installed and available on your `PATH`.
 
-##### Skills Installation
-
-Developing with Agentic Skills with this library is possible.
-The skills are bundled inside the `memeswap` package. It is automatically available when you install Thompson from PyPI.
-First install the library as depicted above. Then you can install the skill locally or globally for the harness you want:
+Check:
 
 ```bash
-memeswap install skill --auto           # detect + install locally
-memeswap install skill --auto --global  # detect + install globally (~/)
-memeswap install skill --global         # install claude globally (default harness)
-memeswap install skill --harness opencode --global   # install opencode globally
-memeswap install skill --harness claude              # unchanged original behaviour
+ffmpeg -version
 ```
 
-<hr>
+---
 
-### Examples
-
-##### [Example: Quick start to find best fit for your input data](https://erdogant.github.io/memeswap/pages/html/Examples.html#)
+## Quick start (Python API)
 
 ```python
+from memeswap import memeswap
 
-# [memeswap] >INFO> fit
-# [memeswap] >INFO> transform
-# [memeswap] >INFO> [norm      ] [0.00 sec] [RSS: 0.00108326] [loc=-0.048 scale=1.997]
-# [memeswap] >INFO> [expon     ] [0.00 sec] [RSS: 0.404237] [loc=-6.897 scale=6.849]
-# [memeswap] >INFO> [pareto    ] [0.00 sec] [RSS: 0.404237] [loc=-536870918.897 scale=536870912.000]
-# [memeswap] >INFO> [dweibull  ] [0.06 sec] [RSS: 0.0115552] [loc=-0.031 scale=1.722]
-# [memeswap] >INFO> [t         ] [0.59 sec] [RSS: 0.00108349] [loc=-0.048 scale=1.997]
-# [memeswap] >INFO> [genextreme] [0.17 sec] [RSS: 0.00300806] [loc=-0.806 scale=1.979]
-# [memeswap] >INFO> [gamma     ] [0.05 sec] [RSS: 0.00108459] [loc=-1862.903 scale=0.002]
-# [memeswap] >INFO> [lognorm   ] [0.32 sec] [RSS: 0.00121597] [loc=-110.597 scale=110.530]
-# [memeswap] >INFO> [beta      ] [0.10 sec] [RSS: 0.00105629] [loc=-16.364 scale=32.869]
-# [memeswap] >INFO> [uniform   ] [0.00 sec] [RSS: 0.287339] [loc=-6.897 scale=14.437]
-# [memeswap] >INFO> [loggamma  ] [0.12 sec] [RSS: 0.00109042] [loc=-370.746 scale=55.722]
-# [memeswap] >INFO> Compute confidence intervals [parametric]
-# [memeswap] >INFO> Compute significance for 9 samples.
-# [memeswap] >INFO> Multiple test correction method applied: [fdr_bh].
-# [memeswap] >INFO> Create PDF plot for the parametric method.
-# [memeswap] >INFO> Mark 5 significant regions
-# [memeswap] >INFO> Estimated distribution: beta [loc:-16.364265, scale:32.868811]
+model = memeswap()
+example = model.import_example()  # packaged demo image + video paths
+
+result = model.swap(
+    video=example["video"],
+    image=example["image"],
+    output="./demo_swap.mp4",   # optional; defaults to OS temp folder
+)
+
+print(result["rendered"], result["output"], result["size"])
 ```
 
-<p align="left">
-  <a href="https://erdogant.github.io/memeswap/pages/html/Examples.html#make-predictions">
-  <img src="https://github.com/erdogant/memeswap/blob/master/docs/figs/example_figP4c.png" width="450" />
-  </a>
-</p>
+### API methods
 
+- `memeswap().import_example()`
+  - Returns a dictionary with packaged demo paths:
+    - `image`
+    - `video`
 
-#
+- `memeswap().swap(video, image, output=None)`
+  - Renders the composited video.
+  - Returns:
+    - `rendered` (bool)
+    - `size` (bytes)
+    - `output` (path)
+    - `returncode` (ffmpeg exit code)
+    - `stderr` (ffmpeg stderr)
+    - `cmd` (executed command list)
 
-##### [Example: Plot summary of the tested distributions](https://erdogant.github.io/memeswap/pages/html/Examples.html#plot-rss)
+If `output` is omitted, the file is written to your temp directory as:
+`<video_stem>_<image_stem>_swap.mp4`.
 
-After we have a fitted model, we can make some predictions using the theoretical distributions.
-After making some predictions, we can plot again but now the predictions are automatically included.
+---
 
-<p align="left">
-  <a href="https://erdogant.github.io/memeswap/pages/html/Examples.html#plot-rss">
-  <img src="https://github.com/erdogant/memeswap/blob/master/docs/figs/fig1_summary.png" width="450" />
-  </a>
-</p>
+## Command-line interface
 
-#
+After installation, the `memeswap` command is available.
 
-<hr>
+### Render a swap
 
-### Contributors
-Setting up and maintaining bnlearn has been possible thanks to users and contributors. Thanks to:
+```bash
+memeswap render --video ./video_meme.mp4 --image ./background.jpg --output ./output.mp4
+```
+
+### Print packaged example paths
+
+```bash
+memeswap import-example
+```
+
+---
+
+## Rendering details
+
+Current built-in render pipeline:
+
+1. Build a blurred, cropped image layer to fill the frame.
+2. Add the full image centered on top (no stretching).
+3. Key out green from the input video and overlay foreground onto background.
+4. Encode as H.264 video + AAC audio.
+
+This gives a meme-ready replacement background while keeping speaker/subject motion from the source clip.
+
+---
+
+## Resources
+
+- **Documentation:** https://erdogant.github.io/memeswap
+- **Source code:** https://github.com/erdogant/memeswap
+- **Issues / feature requests:** https://github.com/erdogant/memeswap/issues
+
+---
+
+## Contributors
+
+Thanks to all contributors:
 
 <p align="left">
   <a href="https://github.com/erdogant/memeswap/graphs/contributors">
@@ -157,9 +149,11 @@ Setting up and maintaining bnlearn has been possible thanks to users and contrib
   </a>
 </p>
 
-### Maintainer
-* E.Taskesen, github: [erdogant](https://github.com/erdogant)
-* Contributions are welcome.
-* Yes! This library is entirely **free** but it runs on coffee! :) Feel free to support with a <a href="https://erdogant.github.io/donate/?currency=USD&amount=5">Coffee</a>.
+## Maintainer
+
+- E.Taskesen — [erdogant](https://github.com/erdogant)
+- Contributions are welcome.
+- If this project helps you, consider supporting with a
+  [coffee](https://erdogant.github.io/donate/?currency=USD&amount=5).
 
 [![Buy me a coffee](https://img.buymeacoffee.com/button-api/?text=Buy+me+a+coffee&emoji=&slug=erdogant&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff)](https://www.buymeacoffee.com/erdogant)
